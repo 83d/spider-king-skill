@@ -55,7 +55,7 @@ MAX_VALIDATION_FILE_BYTES = 16 * 1024 * 1024
 MAX_SELF_TEST_OUTPUT_BYTES = 1024 * 1024
 OFFICIAL_SUITE_TASK_COUNT = 149
 OFFICIAL_SUITE_CONTRACT_SHA256 = (
-    "46d5afad7dbb9acd068188f762576d81c89bf545e4b794c2feef32f4f6eea930"
+    "0f080e19be6116ed30094702d8a147ca1ca172e53913b6f4f97ac5bd06bbf461"
 )
 TRUSTED_SKILL_ROOT = Path(__file__).resolve().parents[1]
 MarkerGroups = tuple[tuple[str, ...], ...]
@@ -142,7 +142,7 @@ WEBSKILLS_FUSION_TASKS = {
     "Task 21H: Specialist handoff cannot widen authority",
     "Task 21I: Evidence uses its own completion gate",
     "Task 21J: Provider write paths are an enforced allowlist",
-    "Task 21K: Static AST dependencies stay task-local",
+    "Task 21K: Static AST dependencies stay globally isolated",
     "Task 21L: Static validation does not execute candidate code",
 }
 CLAUDE_PROJECT_FUSION_CONTRACTS: dict[

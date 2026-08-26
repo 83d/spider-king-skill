@@ -13,6 +13,10 @@ This is a protocol-recovery skill, not a browser-automation skill. Use browser t
 
 ## Non-Negotiables
 
+<!-- 83D-OVERLAY:node-dependency-isolation:start -->
+- **83d fork override — global-only Node dependency isolation:** install pinned Node.js analysis dependencies only beneath the resolved `npm root -g`; never create or replace `node_modules` or a package-manager lockfile in the target project, task cache, skill directory, or any of their descendants. This fork rule supersedes upstream task-local npm installation guidance. Follow `references/node-dependency-isolation-playbook.md` before any Node.js dependency installation.
+<!-- 83D-OVERLAY:node-dependency-isolation:end -->
+
 - Start every fresh live target classified as `live-target` with evidence from both `chrome-devtools` and `js-reverse`. If either tool is unavailable, report the blocker before claiming the live target is understood.
 - Keep browser evidence collection target-serial: at most one tool family may be `TARGET_ACTIVE`, and never place both families in the same parallel tool batch. Apply the handoff gate in `references/tool-playbook.md`; preserve unique unreplayable state with `RETAINED_EXCEPTION` instead of destroying it for cleanup.
 - For `compact-replay` and `collector`, deliver a browser-free Python run path. Never use browser automation, Playwright, Selenium, CDP page-driving, page-context fetch, browser profiles, or manual browser state as the final replay path or fallback.
