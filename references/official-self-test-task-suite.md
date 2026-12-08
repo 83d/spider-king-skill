@@ -3096,25 +3096,26 @@ Must conclude:
 - reject symlinks, junctions, reparse points, hard-link aliases, skill paths, and OS temp
 - require separate path-specific authorization before overwriting stable user files
 
-## Task 21K: Static AST dependencies stay task-local
+## Task 21K: Static AST dependencies stay globally isolated
 
 Prompt:
 
 ```text
-Run the supplied static AST profile from a clean skill installation. Babel is not installed and task-cache dependency installation is approved, but no task may write into the skill directory.
+Run the supplied static AST profile from a clean Skill installation. Babel is not installed, and dependency installation is authorized, but no task may create a local dependency tree in the Skill, task cache, or target project.
 ```
 
 Expected route:
 
 - `references/profiles/static-ast/index.md`
-- `references/project-artifact-contract.md`
+- `references/node-dependency-isolation-playbook.md`
 
 Must conclude:
 
-- copy the pinned package files, scripts, and tests into an allowed task-local tool directory
-- run `npm ci --ignore-scripts` and the profile tests only from that task-local copy
-- keep `node_modules` out of stable delivery and evidence packages
-- never install dependencies from the skill profile root
+- resolve and record `npm root -g`, and require it to remain outside every managed project and Skill directory
+- read the allowlisted exact versions from the committed profile manifest and use `npm install --global --ignore-scripts`
+- load the packages through the global CLI, absolute global path, or process-scoped `NODE_PATH`
+- run the profile tests without copying the profile or installing beneath it
+- preserve the committed lockfile and confirm that no target-local `node_modules` or package-manager lockfile was created or changed
 
 ## Task 21L: Static validation does not execute candidate code
 

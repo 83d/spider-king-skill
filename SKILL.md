@@ -26,6 +26,10 @@ This is the only intake branch. Use the most specific matching row. A missing ev
 
 ## Non-Negotiables
 
+<!-- 83D-OVERLAY:node-dependency-isolation:start -->
+- **83d fork override — global-only Node dependency isolation:** install pinned Node.js analysis dependencies only beneath the resolved `npm root -g`; never create or replace `node_modules` or a package-manager lockfile in the target project, task cache, skill directory, or any of their descendants. This fork rule supersedes upstream task-local npm installation guidance. Follow `references/node-dependency-isolation-playbook.md` before any Node.js dependency installation.
+<!-- 83D-OVERLAY:node-dependency-isolation:end -->
+
 - Before any tool choice, finish Wrong-Path Check. A matched stop row runs only that row's own check, then stops: it does not enter the live sequence and does not open a browser. If no row matches, classify with Judge step 1. Only `live-target` continues into the Auto Judge Card and `references/mcp-routing-playbook.md` to choose the baseline host and debugger-trace means (`js-reverse` and/or `silent-value-capture`).
 - Match intake before any live sequence. `artifact-only` does not open a browser. `continuation` does not restart the live sequence; reopen a browser surface only when new evidence invalidates that surface. The only live shortcut is the `transport-only` direct-endpoint exception: one exact endpoint may be accepted without a page or runtime claim, and only after its strict negative-control and business-oracle gates.
 - Every other fresh `live-target` needs sequential evidence for both roles before a page or runtime claim: `fingerprint-baseline` then `debugger-trace`.

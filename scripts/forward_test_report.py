@@ -41,7 +41,7 @@ from validate_skill import (  # noqa: E402
 SCHEMA_VERSION = 1
 OFFICIAL_SUITE_TASK_COUNT = 208
 OFFICIAL_SUITE_CONTRACT_SHA256 = (
-    "809926592f488820cbaedc2e2a6d8007c4ce9a1ed2b34f60eb9d94ea4699dcba"
+    "682e4aace82e3746eda1d9f712dcbd57a886567bad47b8a1876fda297c55297a"
 )
 DEFAULT_SKILL_ROOT = SCRIPT_DIR.parent
 DEFAULT_SUITE_RELATIVE_PATH = Path("references/official-self-test-task-suite.md")

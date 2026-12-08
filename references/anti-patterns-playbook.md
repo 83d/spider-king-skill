@@ -2793,6 +2793,35 @@ Self-check:
 - did I stop when the business oracle already repeats with the bit unsolved, and otherwise release a ready body that had never left?
 - did I judge the action field and real egress, rather than a reason string that contains `hold`?
 
+<!-- 83D-OVERLAY:node-dependency-isolation:start -->
+## 83d Fork anti-pattern: Install analysis dependencies inside a managed project
+
+Temptation:
+
+- run `npm install` or `npm ci` inside the target, task cache, copied profile, or Skill directory
+- use `--prefix`, a workspace, or a nested `tools/` directory to keep the dependency tree near the analysis code
+- promise to remove generated `node_modules` or lockfiles after the investigation
+
+Why it is false progress:
+
+- analysis tooling mutates artifacts whose provenance and diffs must remain trustworthy
+- generated lockfiles and dependency trees obscure later review
+- cleanup can destroy pre-existing user data or leave hidden package state behind
+
+Smallest honest next move:
+
+- resolve `npm root -g`
+- install only exact allowlisted package versions with `npm install --global --ignore-scripts`
+- load packages through their global CLI, absolute global path, or a process-scoped `NODE_PATH`
+- compare the target-local dependency inventory before and after the installation
+
+Self-check:
+
+- did this run create or alter any target-local `node_modules` or package-manager lockfile?
+
+See `references/node-dependency-isolation-playbook.md` for the full contract.
+<!-- 83D-OVERLAY:node-dependency-isolation:end -->
+
 ## Entry format for new anti-patterns
 
 When a shortcut recurs across more than one job, add it in this four-field shape only. Do not use `### The tempting shortcut` subsections.
@@ -2821,5 +2850,3 @@ Do not copy live cookies, secrets, or one-off values here.
 
 If a shortcut cannot survive one direct self-check, it is not a shortcut.
 It is debt disguised as progress.
-
-

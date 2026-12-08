@@ -1,0 +1,7 @@
+{
+  "overlay": "node-dependency-isolation",
+  "overlay_sha": "494fa17136bb5d7fe5447e7bdbd3e9256a2b1ab9",
+  "upstream_ref": "main",
+  "upstream_repository": "aoyunyang/spider-king-skill",
+  "upstream_sha": "77f227d026309f4aa581b2839960fa12b15869fc"
+}
